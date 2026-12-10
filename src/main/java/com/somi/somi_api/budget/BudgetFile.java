@@ -5,7 +5,7 @@ import java.util.List;
 import com.somi.somi_api.data.AppDocument;
 
 /**
- * The parts of SOMI-OS knowledge/finance/budgets/monthly-overview-data.json the tools read.
+ * The parts of SOMI-OS knowledge/finance/dashboard/finance-tracker/finance-tracker-data.json the tools read.
  * Amounts are strings in the file (the dashboard stores what was typed).
  */
 public record BudgetFile(String app, List<Month> months, Integer dailyCap) implements AppDocument {

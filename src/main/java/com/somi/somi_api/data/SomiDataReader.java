@@ -31,7 +31,7 @@ public class SomiDataReader {
     }
 
     /**
-     * @param relativePath path under the SOMI-OS root, e.g. "knowledge/finance/willing/wishlist-data.json"
+     * @param relativePath path under the SOMI-OS root, e.g. "knowledge/finance/dashboard/wishlist-tracker/wishlist-tracker-data.json"
      * @param expectedApp  the file's required "app" id, e.g. "somi-wishlist"
      */
     public <T extends AppDocument> T read(String relativePath, String expectedApp, Class<T> type) {

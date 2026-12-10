@@ -43,7 +43,7 @@ public class JobApplicationsService {
     }
 
     static String fileFor(int year) {
-        return "knowledge/admin/year-review/year-review-" + year + "-data.json";
+        return "knowledge/admin/dashboard/year-review-" + year + "/year-review-" + year + "-data.json";
     }
 
     /** @param status "all" (default), "open" (applied/screening/interview/offer), or one status name */

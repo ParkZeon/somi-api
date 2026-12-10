@@ -22,7 +22,7 @@ import com.somi.somi_api.wishlist.WishlistFile.Item;
 @Service
 public class WishlistService {
 
-    static final String FILE = "knowledge/finance/willing/wishlist-data.json";
+    static final String FILE = "knowledge/finance/dashboard/wishlist-tracker/wishlist-tracker-data.json";
     static final String APP = "somi-wishlist";
     static final int REVIEW_AFTER_DAYS = 30;
 

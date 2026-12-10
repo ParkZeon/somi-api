@@ -20,7 +20,7 @@ import com.somi.somi_api.devskills.DevSkillsFile.Milestone;
 @Service
 public class DevSkillsService {
 
-    static final String FILE = "knowledge/dev-skills/dev-skills-data.json";
+    static final String FILE = "knowledge/dev-skills/dashboard/dev-skills-dashboard/dev-skills-data.json";
     static final String APP = "somi-dev-skills";
     private static final int NEXT_N = 3;
 

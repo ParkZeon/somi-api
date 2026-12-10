@@ -25,7 +25,7 @@ import com.somi.somi_api.data.SomiDataReader;
 @Service
 public class BudgetService {
 
-    static final String FILE = "knowledge/finance/budgets/monthly-overview-data.json";
+    static final String FILE = "knowledge/finance/dashboard/finance-tracker/finance-tracker-data.json";
     static final String APP = "somi-monthly-overview";
     static final int DEFAULT_DAILY_CAP = 300;
     private static final int TOP_N = 5;

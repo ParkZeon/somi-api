@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.somi.somi_api.data.AppDocument;
 
-/** The parts of SOMI-OS knowledge/dev-skills/dev-skills-data.json the status tool reads. */
+/** The parts of SOMI-OS knowledge/dev-skills/dashboard/dev-skills-dashboard/dev-skills-data.json the status tool reads. */
 public record DevSkillsFile(String app, String deadline, Goal goal, List<Chapter> roadmap) implements AppDocument {
 
     public record Goal(String company, String role, List<Group> groups) {

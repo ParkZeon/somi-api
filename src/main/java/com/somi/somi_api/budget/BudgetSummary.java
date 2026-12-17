@@ -4,8 +4,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
+import com.somi.somi_api.data.Freshness;
+
 /**
  * What budget_month_summary returns (serialized to JSON for Claude). Amounts are THB unless named Usd.
+ * freshness says how old the newest expense is; when it is stale, todaySpent is null (unknown, not zero).
  * Totals follow the dashboard's monthTotals(): fixed costs count only when ticked done, debt counts in full.
  */
 public record BudgetSummary(
@@ -25,7 +28,8 @@ public record BudgetSummary(
         List<String> daysOverCap,
         BigDecimal transitThb,
         int undatedExpenses,
-        List<Line> topExpenses) {
+        List<Line> topExpenses,
+        Freshness freshness) {
 
     public record Line(String date, String name, BigDecimal amount, String wallet) {
     }

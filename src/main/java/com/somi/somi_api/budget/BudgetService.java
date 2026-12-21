@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import com.somi.somi_api.budget.BudgetFile.Entry;
 import com.somi.somi_api.budget.BudgetFile.Month;
 import com.somi.somi_api.data.Amounts;
+import com.somi.somi_api.data.Freshness;
 import com.somi.somi_api.data.SomiDataException;
 import com.somi.somi_api.data.SomiDataReader;
 
@@ -97,7 +98,14 @@ public class BudgetService {
                 .map(Map.Entry::getKey)
                 .toList();
         boolean thisMonth = YearMonth.from(today).toString().equals(m.label());
-        BigDecimal todaySpent = thisMonth ? byDay.getOrDefault(today.toString(), BigDecimal.ZERO) : null;
+        // Freshness comes from the newest dated expense, not the file's mtime (the file can change with no new data).
+        List<String> expenseDates = expenses.stream().map(Entry::date).toList();
+        Freshness freshness = thisMonth
+                ? Freshness.of(expenseDates, today, Freshness.DEFAULT_STALE_AFTER_DAYS)
+                : Freshness.ofClosedPeriod(expenseDates, today);
+        // A "0 spent today" on stale data means "not logged", not "spent nothing": report unknown instead.
+        BigDecimal todaySpent = thisMonth && !freshness.stale()
+                ? byDay.getOrDefault(today.toString(), BigDecimal.ZERO) : null;
 
         List<BudgetSummary.Line> top = expenses.stream()
                 .map(e -> new BudgetSummary.Line(e.date(), e.name(), Amounts.parse(e.amount()), e.wallet()))
@@ -107,7 +115,7 @@ public class BudgetService {
 
         return new BudgetSummary(m.label(), incomeThb, incomeUsd, expensesThb, fixedPaid, debt, totalOut,
                 incomeThb.subtract(totalOut), expenses.size(), byWallet, cap,
-                thisMonth ? today.toString() : null, todaySpent, overCap, transit, undated, top);
+                thisMonth ? today.toString() : null, todaySpent, overCap, transit, undated, top, freshness);
     }
 
     YearMonth parseMonth(String month) {

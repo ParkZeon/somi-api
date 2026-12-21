@@ -89,4 +89,21 @@ class BudgetServiceTest {
         assertThatThrownBy(() -> service.summarize("Nov 2026"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void staleCurrentMonthReportsTodaySpentAsUnknown() throws Exception {
+        // Today is 2026-11-27; the newest expense is 7 days older.
+        var service = serviceWith("""
+                {"app":"somi-monthly-overview","months":[{
+                  "label":"2026-11",
+                  "expenses":[{"name":"Food","amount":"100","date":"2026-11-20"}]
+                }]}
+                """);
+
+        var s = service.summarize(null);
+
+        assertThat(s.todaySpent()).isNull();
+        assertThat(s.freshness().stale()).isTrue();
+        assertThat(s.freshness().asOf()).isEqualTo("2026-11-20");
+    }
 }

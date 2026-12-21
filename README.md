@@ -18,6 +18,8 @@ All tools are read-only. Each reads a dashboard JSON from SOMI-OS and checks its
 
 ## Run
 
+Needs Java 21. On macOS: `brew install --cask temurin@21`.
+
 ```bash
 ./run.sh                      # http://127.0.0.1:8080/mcp (localhost only)
 SOMI_ROOT=/path/to/SOMI-OS ./run.sh

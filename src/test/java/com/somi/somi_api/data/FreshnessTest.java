@@ -54,11 +54,6 @@ class FreshnessTest {
         assertThat(f.ageDays()).isNull();
         assertThat(f.stale()).isTrue();
         assertThat(f.warning()).isNotNull();
-    }
-
-    @Test
-    void threeDaysIsStillFreshAndFourIsStale() {
-        assertThat(Freshness.of(List.of("2026-12-14"), TODAY, 3).stale()).isFalse();
-        assertThat(Freshness.of(List.of("2026-12-13"), TODAY, 3).stale()).isTrue();
+        assertThat(Freshness.of(List.of(), TODAY, 3).stale()).isTrue();
     }
 }

@@ -22,7 +22,7 @@ public class JobApplicationsTools {
                   + "posting URL and notes. Also returns a count per status. Read-only.")
     public JobApplicationsService.Result jobApplications(
             @ToolParam(description = "Filter: 'all' (default), 'open' (applied, screening, interview, offer), or one "
-                    + "of applied, screening, interview, offer, rejected, ghosted, withdrawn.", required = false)
+                    + "of applied, screening, interview, offer, rejected, screened_out, ghosted, withdrawn.", required = false)
             String status) {
         return jobs.list(status);
     }

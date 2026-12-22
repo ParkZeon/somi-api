@@ -24,7 +24,8 @@ public class JobApplicationsService {
     static final String APP = "somi-year-review";
 
     private static final Set<String> STATUSES =
-            Set.of("applied", "screening", "interview", "offer", "rejected", "ghosted", "withdrawn");
+            Set.of("applied", "screening", "interview", "offer", "rejected", "screened_out", "ghosted",
+                    "withdrawn");
     private static final Set<String> OPEN = Set.of("applied", "screening", "interview", "offer");
 
     private final SomiDataReader reader;

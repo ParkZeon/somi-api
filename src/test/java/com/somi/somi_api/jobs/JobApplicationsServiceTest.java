@@ -60,6 +60,19 @@ class JobApplicationsServiceTest {
     }
 
     @Test
+    void screenedOutCanBeFilteredAndIsNotOpen() throws Exception {
+        var service = serviceWith("""
+                {"app":"somi-year-review","applications":[
+                  {"company":"A","status":"applied"},{"company":"B","status":"screened_out"}]}
+                """);
+
+        assertThat(service.list("screened_out").applications())
+                .extracting(JobApplicationsService.View::company).containsExactly("B");
+        assertThat(service.list("open").applications())
+                .extracting(JobApplicationsService.View::company).containsExactly("A");
+    }
+
+    @Test
     void fileWithoutApplicationsGivesEmptyList() throws Exception {
         var service = serviceWith("{\"app\":\"somi-year-review\",\"monthNotes\":[]}");
 

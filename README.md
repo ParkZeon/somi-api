@@ -1,6 +1,6 @@
-# somi-api
+# somi-mcp
 
-[![CI](https://github.com/ParkZeon/somi-api/actions/workflows/ci.yml/badge.svg)](https://github.com/ParkZeon/somi-api/actions/workflows/ci.yml)
+[![CI](https://github.com/ParkZeon/somi-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ParkZeon/somi-mcp/actions/workflows/ci.yml)
 
 A read-only [MCP](https://modelcontextprotocol.io) server that lets Claude query my personal data (budget, wishlist, notes, job applications) through tested Java code instead of reading the raw files. Built with Spring Boot and Spring AI.
 

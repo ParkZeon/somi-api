@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.somi</groupId>
-	<artifactId>somi-api</artifactId>
+	<artifactId>somi-mcp</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>somi-api</name>
+	<name>somi-mcp</name>
 	<description>SOMI MCP server: exposes SOMI-OS data to Claude as MCP tools</description>
 	<url/>
 	<licenses>
